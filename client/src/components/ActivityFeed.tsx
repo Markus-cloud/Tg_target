@@ -51,29 +51,29 @@ export default function ActivityFeed({ activities = [] }: ActivityFeedProps) {
   }
 
   return (
-    <Card className="p-6">
-      <h3 className="text-lg font-semibold mb-4" data-testid="text-activity-feed-title">{t.activity.title}</h3>
-      <div className="space-y-4">
+    <div>
+      <h3 className="text-lg font-semibold mb-3 px-1" data-testid="text-activity-feed-title">{t.activity.title}</h3>
+      <div className="grid grid-cols-2 gap-3">
         {activities.map((activity) => (
-          <div key={activity.id} className="flex items-start gap-3 pb-4 border-b border-border last:border-0 last:pb-0" data-testid={`activity-${activity.id}`}>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm mb-1" data-testid={`text-activity-desc-${activity.id}`}>
-                {activity.description}
-              </p>
-              <p className="text-xs text-muted-foreground" data-testid={`text-activity-time-${activity.id}`}>
-                {formatDistanceToNow(activity.timestamp, { addSuffix: true, locale: ru })}
-              </p>
-            </div>
+          <Card key={activity.id} className="p-4 aspect-square flex flex-col" data-testid={`activity-${activity.id}`}>
             <Badge 
               variant="outline" 
-              className={getStatusColor(activity.status)}
+              className={`${getStatusColor(activity.status)} w-fit mb-2`}
               data-testid={`badge-status-${activity.id}`}
             >
               {getStatusText(activity.status)}
             </Badge>
-          </div>
+            <div className="flex-1 flex flex-col justify-between min-h-0">
+              <p className="text-sm line-clamp-3 mb-2" data-testid={`text-activity-desc-${activity.id}`}>
+                {activity.description}
+              </p>
+              <p className="text-xs text-muted-foreground mt-auto" data-testid={`text-activity-time-${activity.id}`}>
+                {formatDistanceToNow(activity.timestamp, { addSuffix: true, locale: ru })}
+              </p>
+            </div>
+          </Card>
         ))}
       </div>
-    </Card>
+    </div>
   );
 }

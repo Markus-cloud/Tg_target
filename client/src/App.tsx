@@ -51,11 +51,11 @@ function App() {
     return (
       <Link 
         href={path}
-        className="flex flex-col items-center justify-center gap-1 px-3 py-2 flex-1"
+        className="flex flex-col items-center justify-center gap-1.5 flex-1 min-w-0 py-2"
         data-testid={`link-${label.toLowerCase().replace(/\s+/g, '-')}`}
       >
-        <Icon className={`w-6 h-6 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
-        <span className={`text-xs ${isActive ? "text-primary font-medium" : "text-muted-foreground"}`}>
+        <Icon className={`w-6 h-6 flex-shrink-0 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
+        <span className={`text-[10px] leading-tight text-center ${isActive ? "text-primary font-medium" : "text-muted-foreground"}`}>
           {label}
         </span>
       </Link>
@@ -89,8 +89,8 @@ function App() {
             <Router />
           </main>
 
-          <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background">
-            <div className="flex items-center justify-around gap-1 h-16 px-2">
+          <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background safe-area-bottom">
+            <div className="flex items-stretch h-16 max-w-screen-lg mx-auto">
               {navItems.map((item) => (
                 <NavLink key={item.path} {...item} />
               ))}

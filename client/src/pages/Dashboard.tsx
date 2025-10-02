@@ -43,17 +43,17 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 space-y-4">
       <SubscriptionBanner isSubscribed={false} />
       
       <div>
-        <h1 className="text-3xl font-bold mb-2" data-testid="text-dashboard-title">{t.dashboard.title}</h1>
-        <p className="text-muted-foreground" data-testid="text-dashboard-subtitle">
+        <h1 className="text-2xl font-bold mb-1" data-testid="text-dashboard-title">{t.dashboard.title}</h1>
+        <p className="text-sm text-muted-foreground" data-testid="text-dashboard-subtitle">
           {t.dashboard.subtitle}
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard 
           title="Спарсено каналов" 
           value="1,234" 
@@ -80,12 +80,10 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="space-y-4">
+        <ActivityFeed activities={mockActivities} />
+        <div className="hidden lg:block">
           <StatsChart title="Производительность рассылок (Последние 7 дней)" data={chartData} />
-        </div>
-        <div>
-          <ActivityFeed activities={mockActivities} />
         </div>
       </div>
     </div>

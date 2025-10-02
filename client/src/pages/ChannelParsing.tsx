@@ -34,12 +34,12 @@ export default function ChannelParsing() {
   ]);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 space-y-4">
       <SubscriptionBanner isSubscribed={false} />
       
       <div>
-        <h1 className="text-3xl font-bold mb-2" data-testid="text-parsing-title">{t.channelParsing.title}</h1>
-        <p className="text-muted-foreground" data-testid="text-parsing-subtitle">
+        <h1 className="text-2xl font-bold mb-1" data-testid="text-parsing-title">{t.channelParsing.title}</h1>
+        <p className="text-sm text-muted-foreground" data-testid="text-parsing-subtitle">
           {t.channelParsing.subtitle}
         </p>
       </div>
@@ -47,7 +47,7 @@ export default function ChannelParsing() {
       <ChannelParsingForm />
 
       <div>
-        <h2 className="text-xl font-semibold mb-4" data-testid="text-results-title">
+        <h2 className="text-lg font-semibold mb-3" data-testid="text-results-title">
           {t.channelParsing.parsedResults} ({parsedChannels.length})
         </h2>
         <ParsedChannelsList channels={parsedChannels} />

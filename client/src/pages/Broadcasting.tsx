@@ -31,23 +31,20 @@ export default function Broadcasting() {
   ]);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 space-y-4">
       <SubscriptionBanner isSubscribed={false} />
       
       <div>
-        <h1 className="text-3xl font-bold mb-2" data-testid="text-broadcast-title">{t.broadcasting.title}</h1>
-        <p className="text-muted-foreground" data-testid="text-broadcast-subtitle">
+        <h1 className="text-2xl font-bold mb-1" data-testid="text-broadcast-title">{t.broadcasting.title}</h1>
+        <p className="text-sm text-muted-foreground" data-testid="text-broadcast-subtitle">
           {t.broadcasting.subtitle}
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <BroadcastForm />
-        </div>
-        <div>
-          <ActivityFeed activities={broadcasts} />
-        </div>
+      <BroadcastForm />
+      
+      <div>
+        <ActivityFeed activities={broadcasts} />
       </div>
     </div>
   );

@@ -42,12 +42,12 @@ export default function AudienceParsing() {
   ]);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 space-y-4">
       <SubscriptionBanner isSubscribed={false} />
       
       <div>
-        <h1 className="text-3xl font-bold mb-2" data-testid="text-audience-title">{t.audienceParsing.title}</h1>
-        <p className="text-muted-foreground" data-testid="text-audience-subtitle">
+        <h1 className="text-2xl font-bold mb-1" data-testid="text-audience-title">{t.audienceParsing.title}</h1>
+        <p className="text-sm text-muted-foreground" data-testid="text-audience-subtitle">
           {t.audienceParsing.subtitle}
         </p>
       </div>
@@ -55,7 +55,7 @@ export default function AudienceParsing() {
       <AudienceParsingForm />
 
       <div>
-        <h2 className="text-xl font-semibold mb-4" data-testid="text-audience-results-title">
+        <h2 className="text-lg font-semibold mb-3" data-testid="text-audience-results-title">
           {t.audienceParsing.parsedAudience} ({parsedAudience.length})
         </h2>
         <ParsedAudienceList audience={parsedAudience} />
