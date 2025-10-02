@@ -5,8 +5,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Search, Download } from "lucide-react";
+import { useTranslate } from "@/i18n";
 
 export default function AudienceParsingForm() {
+  const { t } = useTranslate();
   const [channels, setChannels] = useState("");
   const [filterLikes, setFilterLikes] = useState(true);
   const [filterComments, setFilterComments] = useState(true);
@@ -23,26 +25,26 @@ export default function AudienceParsingForm() {
     <Card className="p-6">
       <div className="space-y-6">
         <div>
-          <h3 className="text-lg font-semibold mb-4" data-testid="text-audience-title">Active Audience Parsing</h3>
+          <h3 className="text-lg font-semibold mb-4" data-testid="text-audience-title">{t.audienceParsing.form.title}</h3>
           
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="channels" data-testid="text-label-channels">Channel List</Label>
+              <Label htmlFor="channels" data-testid="text-label-channels">{t.audienceParsing.form.channelList}</Label>
               <Textarea
                 id="channels"
-                placeholder="Enter channel usernames (one per line)&#10;Example:&#10;@techchannel&#10;@newschannel&#10;@businesschannel"
+                placeholder={t.audienceParsing.form.channelListPlaceholder}
                 value={channels}
                 onChange={(e) => setChannels(e.target.value)}
                 rows={6}
                 data-testid="textarea-channels"
               />
               <p className="text-xs text-muted-foreground" data-testid="text-channels-count">
-                {channels.split('\n').filter(line => line.trim()).length} channels
+                {channels.split('\n').filter(line => line.trim()).length} каналов
               </p>
             </div>
 
             <div className="space-y-3">
-              <Label data-testid="text-label-criteria">Engagement Criteria</Label>
+              <Label data-testid="text-label-criteria">{t.audienceParsing.form.engagement}</Label>
               <div className="space-y-2">
                 <div className="flex items-center space-x-2">
                   <Checkbox
@@ -52,7 +54,7 @@ export default function AudienceParsingForm() {
                     data-testid="checkbox-likes"
                   />
                   <Label htmlFor="likes" className="font-normal cursor-pointer">
-                    Users who react (likes)
+                    {t.audienceParsing.form.usersWhoReact}
                   </Label>
                 </div>
                 <div className="flex items-center space-x-2">
@@ -63,7 +65,7 @@ export default function AudienceParsingForm() {
                     data-testid="checkbox-comments"
                   />
                   <Label htmlFor="comments" className="font-normal cursor-pointer">
-                    Users who comment
+                    {t.audienceParsing.form.usersWhoComment}
                   </Label>
                 </div>
               </div>
@@ -74,11 +76,11 @@ export default function AudienceParsingForm() {
         <div className="flex gap-3">
           <Button onClick={handleParse} className="flex-1" data-testid="button-parse-audience">
             <Search className="w-4 h-4 mr-2" />
-            Parse Audience
+            {t.audienceParsing.form.parseButton}
           </Button>
           <Button onClick={handleExport} variant="outline" data-testid="button-export-audience">
             <Download className="w-4 h-4 mr-2" />
-            Export
+            {t.audienceParsing.form.exportButton}
           </Button>
         </div>
       </div>
