@@ -2,32 +2,34 @@ import { useState } from "react";
 import ChannelParsingForm from "@/components/ChannelParsingForm";
 import ParsedChannelsList from "@/components/ParsedChannelsList";
 import SubscriptionBanner from "@/components/SubscriptionBanner";
+import { useTranslate } from "@/i18n";
 
 export default function ChannelParsing() {
+  const { t } = useTranslate();
   const [parsedChannels] = useState([
     {
       id: "1",
-      name: "Tech Moscow",
+      name: "Технологии Москва",
       username: "techmoscow",
       members: 12500,
-      category: "Technology",
-      location: "Moscow"
+      category: "Технологии",
+      location: "Москва"
     },
     {
       id: "2",
-      name: "Business SPB",
+      name: "Бизнес СПБ",
       username: "businessspb",
       members: 8300,
-      category: "Business",
-      location: "Saint Petersburg"
+      category: "Бизнес",
+      location: "Санкт-Петербург"
     },
     {
       id: "3",
-      name: "Startup News",
+      name: "Новости стартапов",
       username: "startupnews_ru",
       members: 25000,
-      category: "Business",
-      location: "Moscow"
+      category: "Бизнес",
+      location: "Москва"
     }
   ]);
 
@@ -36,9 +38,9 @@ export default function ChannelParsing() {
       <SubscriptionBanner isSubscribed={false} />
       
       <div>
-        <h1 className="text-3xl font-bold mb-2" data-testid="text-parsing-title">Channel Parsing</h1>
+        <h1 className="text-3xl font-bold mb-2" data-testid="text-parsing-title">{t.channelParsing.title}</h1>
         <p className="text-muted-foreground" data-testid="text-parsing-subtitle">
-          Parse Telegram channels and chats by filters
+          {t.channelParsing.subtitle}
         </p>
       </div>
 
@@ -46,7 +48,7 @@ export default function ChannelParsing() {
 
       <div>
         <h2 className="text-xl font-semibold mb-4" data-testid="text-results-title">
-          Parsed Results ({parsedChannels.length})
+          {t.channelParsing.parsedResults} ({parsedChannels.length})
         </h2>
         <ParsedChannelsList channels={parsedChannels} />
       </div>
