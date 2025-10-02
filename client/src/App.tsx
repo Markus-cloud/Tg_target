@@ -90,7 +90,7 @@ function App() {
           </main>
 
           <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background">
-            <div className="flex items-center justify-around h-16 px-2">
+            <div className="flex items-center justify-around gap-1 h-16 px-2">
               {navItems.map((item) => (
                 <NavLink key={item.path} {...item} />
               ))}
