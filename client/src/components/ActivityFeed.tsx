@@ -2,6 +2,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Activity } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { ru } from "date-fns/locale";
+import { useTranslate } from "@/i18n";
 
 interface ActivityItem {
   id: string;
@@ -16,6 +18,8 @@ interface ActivityFeedProps {
 }
 
 export default function ActivityFeed({ activities = [] }: ActivityFeedProps) {
+  const { t } = useTranslate();
+  
   const getStatusColor = (status: string) => {
     switch (status) {
       case "success": return "bg-chart-2/10 text-chart-2 border-chart-2/20";
@@ -24,14 +28,23 @@ export default function ActivityFeed({ activities = [] }: ActivityFeedProps) {
       default: return "";
     }
   };
+  
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case "success": return "успешно";
+      case "pending": return "в процессе";
+      case "failed": return "ошибка";
+      default: return status;
+    }
+  };
 
   if (activities.length === 0) {
     return (
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4" data-testid="text-activity-title">Recent Activity</h3>
+        <h3 className="text-lg font-semibold mb-4" data-testid="text-activity-title">{t.activity.title}</h3>
         <div className="text-center text-muted-foreground py-8">
           <Activity className="w-12 h-12 mx-auto mb-3 opacity-50" />
-          <p data-testid="text-empty-activity">No recent activity</p>
+          <p data-testid="text-empty-activity">{t.activity.noActivity}</p>
         </div>
       </Card>
     );
@@ -39,7 +52,7 @@ export default function ActivityFeed({ activities = [] }: ActivityFeedProps) {
 
   return (
     <Card className="p-6">
-      <h3 className="text-lg font-semibold mb-4" data-testid="text-activity-feed-title">Recent Activity</h3>
+      <h3 className="text-lg font-semibold mb-4" data-testid="text-activity-feed-title">{t.activity.title}</h3>
       <div className="space-y-4">
         {activities.map((activity) => (
           <div key={activity.id} className="flex items-start gap-3 pb-4 border-b border-border last:border-0 last:pb-0" data-testid={`activity-${activity.id}`}>
@@ -48,7 +61,7 @@ export default function ActivityFeed({ activities = [] }: ActivityFeedProps) {
                 {activity.description}
               </p>
               <p className="text-xs text-muted-foreground" data-testid={`text-activity-time-${activity.id}`}>
-                {formatDistanceToNow(activity.timestamp, { addSuffix: true })}
+                {formatDistanceToNow(activity.timestamp, { addSuffix: true, locale: ru })}
               </p>
             </div>
             <Badge 
@@ -56,7 +69,7 @@ export default function ActivityFeed({ activities = [] }: ActivityFeedProps) {
               className={getStatusColor(activity.status)}
               data-testid={`badge-status-${activity.id}`}
             >
-              {activity.status}
+              {getStatusText(activity.status)}
             </Badge>
           </div>
         ))}

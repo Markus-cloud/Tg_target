@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Download, Users, Hash } from "lucide-react";
+import { useTranslate } from "@/i18n";
 
 interface Channel {
   id: string;
@@ -17,6 +18,8 @@ interface ParsedChannelsListProps {
 }
 
 export default function ParsedChannelsList({ channels = [] }: ParsedChannelsListProps) {
+  const { t } = useTranslate();
+  
   const handleExportChannel = (channelId: string) => {
     console.log("Exporting channel:", channelId);
   };
@@ -26,7 +29,7 @@ export default function ParsedChannelsList({ channels = [] }: ParsedChannelsList
       <Card className="p-12">
         <div className="text-center text-muted-foreground">
           <Hash className="w-12 h-12 mx-auto mb-3 opacity-50" />
-          <p data-testid="text-empty-state">No channels parsed yet. Use filters above to start parsing.</p>
+          <p data-testid="text-empty-state">{t.channelParsing.noChannels}</p>
         </div>
       </Card>
     );

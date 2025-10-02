@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ThumbsUp, MessageCircle, Users } from "lucide-react";
+import { useTranslate } from "@/i18n";
 
 interface AudienceMember {
   id: string;
@@ -17,12 +18,14 @@ interface ParsedAudienceListProps {
 }
 
 export default function ParsedAudienceList({ audience = [] }: ParsedAudienceListProps) {
+  const { t } = useTranslate();
+  
   if (audience.length === 0) {
     return (
       <Card className="p-12">
         <div className="text-center text-muted-foreground">
           <Users className="w-12 h-12 mx-auto mb-3 opacity-50" />
-          <p data-testid="text-empty-audience">No audience parsed yet. Configure criteria and parse channels.</p>
+          <p data-testid="text-empty-audience">{t.audienceParsing.noAudience}</p>
         </div>
       </Card>
     );
