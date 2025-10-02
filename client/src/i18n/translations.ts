@@ -1,8 +1,9 @@
 export const translations = {
   // Navigation
   nav: {
-    dashboard: "Панель управления",
-    channelParsing: "Парсинг каналов",
+    dashboard: "Панель",
+    channelParsing: "Каналы",
+    groupParsing: "Чаты",
     broadcasting: "Рассылка",
     audience: "Аудитория",
     toggleSidebar: "Переключить боковую панель"
@@ -28,17 +29,33 @@ export const translations = {
   // Channel Parsing
   channelParsing: {
     title: "Парсинг каналов",
-    subtitle: "Парсинг Telegram каналов и чатов по фильтрам",
+    subtitle: "Поиск и парсинг Telegram каналов по ключевым словам",
     filters: "Фильтры каналов",
+    keywords: "Ключевые слова",
+    keywordsPlaceholder: "Введите ключевые слова для поиска...",
     city: "Город",
     selectCity: "Выберите город",
-    category: "Категория",
-    selectCategory: "Выберите категорию",
     minMembers: "Минимум участников",
     parseButton: "Парсить каналы",
     exportButton: "Экспорт",
     parsedResults: "Результаты парсинга",
     noChannels: "Каналы ещё не спарсены. Используйте фильтры выше для начала парсинга."
+  },
+
+  // Group Parsing
+  groupParsing: {
+    title: "Парсинг чатов",
+    subtitle: "Поиск и парсинг Telegram чатов по ключевым словам",
+    filters: "Фильтры чатов",
+    keywords: "Ключевые слова",
+    keywordsPlaceholder: "Введите ключевые слова для поиска...",
+    city: "Город",
+    selectCity: "Выберите город",
+    minMembers: "Минимум участников",
+    parseButton: "Парсить чаты",
+    exportButton: "Экспорт",
+    parsedResults: "Результаты парсинга",
+    noGroups: "Чаты ещё не спарсены. Используйте фильтры выше для начала парсинга."
   },
 
   // Broadcasting

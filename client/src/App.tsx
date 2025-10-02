@@ -5,10 +5,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useEffect, useState } from "react";
 import { initTelegramWebApp, getTelegramUser } from "@/lib/telegram";
-import { Hash, Send, Users, LayoutDashboard } from "lucide-react";
+import { Hash, Send, Users, LayoutDashboard, MessageCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Dashboard from "@/pages/Dashboard";
 import ChannelParsing from "@/pages/ChannelParsing";
+import GroupParsing from "@/pages/GroupParsing";
 import Broadcasting from "@/pages/Broadcasting";
 import AudienceParsing from "@/pages/AudienceParsing";
 import { useTranslate } from "@/i18n";
@@ -17,7 +18,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
-      <Route path="/parsing" component={ChannelParsing} />
+      <Route path="/channels" component={ChannelParsing} />
+      <Route path="/groups" component={GroupParsing} />
       <Route path="/broadcast" component={Broadcasting} />
       <Route path="/audience" component={AudienceParsing} />
       <Route component={Dashboard} />
@@ -40,9 +42,9 @@ function App() {
 
   const navItems = [
     { path: "/", label: t.nav.dashboard, icon: LayoutDashboard },
-    { path: "/parsing", label: t.nav.channelParsing, icon: Hash },
+    { path: "/channels", label: t.nav.channelParsing, icon: Hash },
+    { path: "/groups", label: t.nav.groupParsing, icon: MessageCircle },
     { path: "/broadcast", label: t.nav.broadcasting, icon: Send },
-    { path: "/audience", label: t.nav.audience, icon: Users },
   ];
 
   const NavLink = ({ path, label, icon: Icon }: any) => {
