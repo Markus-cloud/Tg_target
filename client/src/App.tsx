@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useEffect, useState } from "react";
 import { initTelegramWebApp, getTelegramUser } from "@/lib/telegram";
-import { Hash, Send, Users, LayoutDashboard, Menu, X } from "lucide-react";
+import { Hash, Send, Users, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Dashboard from "@/pages/Dashboard";
@@ -28,7 +28,6 @@ function Router() {
 
 function App() {
   const [location] = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
   const { t } = useTranslate();
 
@@ -47,25 +46,19 @@ function App() {
     { path: "/audience", label: t.nav.audience, icon: Users },
   ];
 
-  const NavLink = ({ path, label, icon: Icon, mobile = false }: any) => {
+  const NavLink = ({ path, label, icon: Icon }: any) => {
     const isActive = location === path;
-    const baseClass = mobile
-      ? "flex items-center gap-3 px-4 py-3 rounded-lg text-base"
-      : "flex items-center gap-2 px-4 py-2 rounded-lg text-sm";
     
     return (
       <Link 
         href={path}
-        className={`${baseClass} hover-elevate active-elevate-2 ${
-          isActive 
-            ? "bg-primary text-primary-foreground" 
-            : "text-foreground"
-        }`}
-        onClick={() => mobile && setMobileMenuOpen(false)}
+        className="flex flex-col items-center justify-center gap-1 px-3 py-2 flex-1"
         data-testid={`link-${label.toLowerCase().replace(/\s+/g, '-')}`}
       >
-        <Icon className="w-4 h-4" />
-        {label}
+        <Icon className={`w-6 h-6 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
+        <span className={`text-xs ${isActive ? "text-primary font-medium" : "text-muted-foreground"}`}>
+          {label}
+        </span>
       </Link>
     );
   };
@@ -74,55 +67,36 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <div className="min-h-screen bg-background flex flex-col">
-          <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-            <div className="flex items-center justify-between px-4 h-16">
-              <div className="flex items-center gap-3">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="md:hidden"
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  data-testid="button-menu-toggle"
-                >
-                  {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </Button>
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                    <Send className="w-5 h-5 text-primary-foreground" />
-                  </div>
-                  <h1 className="text-xl font-bold" data-testid="text-app-title">{t.app.title}</h1>
+          <header className="sticky top-0 z-50 border-b border-border bg-background">
+            <div className="flex items-center justify-between px-4 h-14">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                  <Send className="w-5 h-5 text-primary-foreground" />
                 </div>
+                <h1 className="text-lg font-semibold" data-testid="text-app-title">{t.app.title}</h1>
               </div>
-
-              <nav className="hidden md:flex items-center gap-2">
-                {navItems.map((item) => (
-                  <NavLink key={item.path} {...item} />
-                ))}
-              </nav>
 
               <div className="flex items-center gap-3">
                 {user && (
-                  <Badge variant="secondary" className="hidden sm:flex" data-testid="badge-user">
+                  <Badge variant="secondary" className="text-xs" data-testid="badge-user">
                     {user.first_name}
                   </Badge>
                 )}
               </div>
             </div>
-
-            {mobileMenuOpen && (
-              <div className="md:hidden border-t border-border bg-background">
-                <nav className="p-4 space-y-2">
-                  {navItems.map((item) => (
-                    <NavLink key={item.path} {...item} mobile />
-                  ))}
-                </nav>
-              </div>
-            )}
           </header>
 
-          <main className="flex-1">
+          <main className="flex-1 pb-16">
             <Router />
           </main>
+
+          <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background">
+            <div className="flex items-center justify-around h-16 px-2">
+              {navItems.map((item) => (
+                <NavLink key={item.path} {...item} />
+              ))}
+            </div>
+          </nav>
         </div>
         <Toaster />
       </TooltipProvider>
