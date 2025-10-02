@@ -54,19 +54,18 @@ function App() {
       : "flex items-center gap-2 px-4 py-2 rounded-lg text-sm";
     
     return (
-      <Link href={path}>
-        <a 
-          className={`${baseClass} hover-elevate active-elevate-2 ${
-            isActive 
-              ? "bg-primary text-primary-foreground" 
-              : "text-foreground"
-          }`}
-          onClick={() => mobile && setMobileMenuOpen(false)}
-          data-testid={`link-${label.toLowerCase().replace(/\s+/g, '-')}`}
-        >
-          <Icon className="w-4 h-4" />
-          {label}
-        </a>
+      <Link 
+        href={path}
+        className={`${baseClass} hover-elevate active-elevate-2 ${
+          isActive 
+            ? "bg-primary text-primary-foreground" 
+            : "text-foreground"
+        }`}
+        onClick={() => mobile && setMobileMenuOpen(false)}
+        data-testid={`link-${label.toLowerCase().replace(/\s+/g, '-')}`}
+      >
+        <Icon className="w-4 h-4" />
+        {label}
       </Link>
     );
   };

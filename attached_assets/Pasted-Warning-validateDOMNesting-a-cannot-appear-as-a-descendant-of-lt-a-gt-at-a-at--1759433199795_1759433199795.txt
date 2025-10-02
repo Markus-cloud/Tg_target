@@ -1,0 +1,29 @@
+Warning: validateDOMNesting(...): <a> cannot appear as a descendant of &lt;a&gt;.
+    at a
+    at a
+    at https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=f10278e1:337:18
+    at NavLink (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/src/App.tsx?v=hSBcbuIM7OIhBe-f-u5ZM:86:22)
+    at nav
+    at div
+    at header
+    at div
+    at Provider (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-GFOGKHJ2.js?v=f10278e1:22:15)
+    at TooltipProvider (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=f10278e1:59:5)
+    at QueryClientProvider (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js?v=f10278e1:2805:3)
+    at App (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/src/App.tsx?v=hSBcbuIM7OIhBe-f-u5ZM:69:22)
+at a
+at a
+at https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=f10278e1:337:18
+at NavLink (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/src/App.tsx?v=hSBcbuIM7OIhBe-f-u5ZM:86:22)
+at nav
+at div
+at header
+at div
+at Provider (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-GFOGKHJ2.js?v=f10278e1:22:15)
+at TooltipProvider (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=f10278e1:59:5)
+at QueryClientProvider (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js?v=f10278e1:2805:3)
+at App (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/src/App.tsx?v=hSBcbuIM7OIhBe-f-u5ZM:69:22)
+at t.value (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:17465)
+at new t (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:12630)
+at t.value (https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:32766)
+at https://23e27cb9-f222-4480-a517-f6154f8be4db-00-34o5ccck8xdfi.kirk.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:34400
