@@ -12,6 +12,7 @@ import Dashboard from "@/pages/Dashboard";
 import ChannelParsing from "@/pages/ChannelParsing";
 import Broadcasting from "@/pages/Broadcasting";
 import AudienceParsing from "@/pages/AudienceParsing";
+import { useTranslate } from "@/i18n";
 
 function Router() {
   return (
@@ -29,6 +30,7 @@ function App() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
+  const { t } = useTranslate();
 
   useEffect(() => {
     const tg = initTelegramWebApp();
@@ -39,10 +41,10 @@ function App() {
   }, []);
 
   const navItems = [
-    { path: "/", label: "Dashboard", icon: LayoutDashboard },
-    { path: "/parsing", label: "Channel Parsing", icon: Hash },
-    { path: "/broadcast", label: "Broadcasting", icon: Send },
-    { path: "/audience", label: "Audience", icon: Users },
+    { path: "/", label: t.nav.dashboard, icon: LayoutDashboard },
+    { path: "/parsing", label: t.nav.channelParsing, icon: Hash },
+    { path: "/broadcast", label: t.nav.broadcasting, icon: Send },
+    { path: "/audience", label: t.nav.audience, icon: Users },
   ];
 
   const NavLink = ({ path, label, icon: Icon, mobile = false }: any) => {
@@ -89,7 +91,7 @@ function App() {
                   <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
                     <Send className="w-5 h-5 text-primary-foreground" />
                   </div>
-                  <h1 className="text-xl font-bold" data-testid="text-app-title">TG Parser</h1>
+                  <h1 className="text-xl font-bold" data-testid="text-app-title">{t.app.title}</h1>
                 </div>
               </div>
 
